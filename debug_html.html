@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>除颤器质控记录填写系统</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f0f2f5;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            font-size: 24px;
+        }
+        .section {
+            margin-bottom: 25px;
+            padding: 20px;
+            background-color: #fafafa;
+            border-radius: 8px;
+            border: 1px solid #e8e8e8;
+        }
+        .section-title {
+            font-size: 18px;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #3498db;
+        }
+        .field-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .field {
+            flex: 1;
+            min-width: 200px;
+        }
+        .field label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 14px;
+            color: #666;
+        }
+        .field input, .field select {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+        .field input:focus, .field select:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+        .field .ref {
+            font-size: 12px;
+            color: #999;
+            margin-top: 3px;
+        }
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        .btn-primary {
+            background-color: #3498db;
+            color: white;
+        }
+        .btn-primary:hover {
+            background-color: #2980b9;
+        }
+        .btn-secondary {
+            background-color: #95a5a6;
+            color: white;
+        }
+        .btn-secondary:hover {
+            background-color: #7f8c8d;
+        }
+        .note {
+            text-align: center;
+            color: #999;
+            font-size: 12px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>除颤器应用质量检测记录填写</h1>
+        
+        <form method="POST" action="/">
+            
+            <div class="section">
+                <div class="section-title">基本信息</div>
+                <div class="field-group">
+                    
+                    <div class="field">
+                        <label>质检编号</label>
+                        
+                        <input type="text" name="2_1" 
+                               value=""
+                               placeholder="请输入质检编号">
+                        
+                        
+                    </div>
+                    
+                    <div class="field">
+                        <label>科室、医院编号</label>
+                        
+                        <input type="text" name="2_10" 
+                               value=""
+                               placeholder="请输入科室、医院编号">
+                        
+                        
+                    </div>
+                    
+                    <div class="field">
+                        <label>品牌型号</label>
+                        
+                        <input type="text" name="3_1" 
+                               value=""
+                               placeholder="请输入品牌型号">
+                        
+                        
+                    </div>
+                    
+                    <div class="field">
+                        <label>出厂序列号</label>
+                        
+                        <input type="text" name="3_10" 
+                               value=""
+                               placeholder="请输入出厂序列号">
+                        
+                        
+                    </div>
+                    
+                    <div class="field">
+                        <label>检测人员</label>
+                        
+                        <input type="text" name="4_1" 
+                               value=""
+                               placeholder="请输入检测人员">
+                        
+                        
+                    </div>
+                    
+                    <div class="field">
+                        <label>测试种类</label>
+                        
+                        <select name="5_1">
+                            <option value="">-- 请选择 --</option>
+                            
+                            <option value="周期性检测" >周期性检测</option>
+                            
+                            <option value="维修后检测" >维修后检测</option>
+                            
+                            <option value="安装验收检测" >安装验收检测</option>
+                            
+                        </select>
+                        
+                        
+                    </div>
+                    
+                    <div class="field">
+                        <label>测试结果</label>
+                        
+                        <select name="7_3">
+                            <option value="">-- 请选择 --</option>
+                            
+                            <option value="合格" >合格</option>
+                            
+                            <option value="不合格" >不合格</option>
+                            
+                        </select>
+                        
+                        
+                    </div>
+                    
+                </div>
+            </div>
+            
+            <div class="section">
+                <div class="section-title">1.1 外观状态</div>
+                <div class="field-group">
+                    
+                    <div class="field">
+                        <label>外观整洁、无损</label>
+                        
+                        <select name="9_1">
+                            <option value="">-- 请选择 --</option>
+                            
+                            <option value="符合" >符合</option>
+                            
+                            <option value="不符合" >不符合</option>
+                            
+                            <option value="不适用" >不适用</option>
+                            
+                        </select>
+                        
+                        
+                    </div>
+                    
+                    <div class="field">
+                        <label>导联线</label>
+                        
+                        <select name="10_1">
+                            <option value="">-- 请选择 --</option>
+                            
+                            <option value="符合" >符合</option>
+                            
+                            <option value="不符合" >不符合</option>
+                            
+                            <option value="不适用" >不适用</option>
+                            
+                        </select>
+                        
+                        
+                    </div>
+                    
+                    <div class="field">
+                        <label>铭牌、计量标签</label>
+                        
+                        <select name="11_1">
+                            <option value="">-- 请选择 --</option>
+                            
+                            <option value="符合" >符合</option>
+                            
+                            <option value="不符合" >不符合</option>
+                            
+                            <option value="不适用" >不适用</option>
+                            
+                        </select>
+                        
+                        
+                    </div>
+                    
+                    <div class="field">
+                        <label>记录纸</label>
+                        
+                        <select name="12_1">
+                            <option value="">-- 请选择 --</option>
+                            
+                            <option value="符合" >符合</option>
+                            
+                            <option value="不符合" >不符合</option>
+                            
+                            <option value="不适用" >不适用</option>
+                            
+                        </select>
+                        
+                        
+                    </div>
+                    
+                    <div class="field">
+                        <label>电极板</label>
+                        
+                        <select name="13_1">
+                            <option value="">-- 请选择 --</option>
+                            
+                            <option value="符合" >符合</option>
+                            
+                            <option value="不符合" >不符合</option>
+                            
+                            <option value="不适用" >不适用</option>
+                            
+                        </select>
+                        
+                        
+                    </div>
+                    
+                    <div class="field">
+                        <label>导电膏</label>
+                        
+                        <select name="14_1">
+                            <option value="">-- 请选择 --</option>
+                            
+                            <option value="符合" >符合</option>
+                            
+                            <option value="不符合" >不符合</option>
+                            
+                            <option value="不适用" >不适用</option>
+                            
+                        </select>
+                        
+                        
+                    </div>
+                    
+                </div>
+            </div>
+            
+            <div class="section">
+                <div class="section-title">1.2 开机检查</div>
+                <div class="field-group">
+                    
+                    <div class="field">
+                        <label>按键功能</label>
+                        
+                        <select name="16_1">
+                            <option value="">-- 请选择 --</option>
+                            
+                            <option value="符合" >符合</option>
+                            
+                            <option value="不符合" >不符合</option>
+                            
+                            <option value="不适用" >不适用</option>
+                            
+                        </select>
+                        
+                        
+                    </div>
+                    
+                    <div class="field">
+                        <label>系统时间</label>
+                        
+                        <select name="17_1">
+                            <option value="">-- 请选择 --</option>
+                            
+                            <option value="符合" >符合</option>
+                            
+                            <option value="不符合" >不符合</option>
+                            
+                            <option value="不适用" >不适用</option>
+                            
+                        </select>
+                        
+                        
+                    </div>
+                    
+                    <div class="field">
+                        <label>电池功能</label>
+                        
+                        <select name="18_1">
+                            <option value="">-- 请选择 --</option>
+                            
+                            <option value="符合" >符合</option>
+                            
+                            <option value="不符合" >不符合</option>
+                            
+                            <option value="不适用" >不适用</option>
+                            
+                        </select>
+                        
+                        
+                    </div>
+                    
+                    <div class="field">
+                        <label>报警功能</label>
+                        
+                        <select name="19_1">
+                            <option value="">-- 请选择 --</option>
+                            
+                            <option value="符合" >符合</option>
+                            
+                            <option value="不符合" >不符合</option>
+                            
+                            <option value="不适用" >不适用</option>
+                            
+                        </select>
+                        
+                        
+                    </div>
+                    
+                </div>
+            </div>
+            
+            <div class="section">
+                <div class="section-title">二. 电气安全</div>
+                <div class="field-group">
+                    
+                    <div class="field">
+                        <label>接地电阻(Ω)</label>
+                        
+                        <input type="text" name="21_13" 
+                               value=""
+                               placeholder="请输入接地电阻(Ω)">
+                        
+                        
+                        <div class="ref">参考值: &lt;0.2Ω</div>
+                        
+                    </div>
+                    
+                    <div class="field">
+                        <label>机壳漏电流NC(uA)</label>
+                        
+                        <input type="text" name="22_13" 
+                               value=""
+                               placeholder="请输入机壳漏电流NC(uA)">
+                        
+                        
+                        <div class="ref">参考值: &lt;100uA</div>
+                        
+                    </div>
+                    
+                    <div class="field">
+                        <label>机壳漏电流SFC(uA)</label>
+                        
+                        <input type="text" name="23_13" 
+                               value=""
+                               placeholder="请输入机壳漏电流SFC(uA)">
+                        
+                        
+                        <div class="ref">参考值: &lt;500uA</div>
+                        
+                    </div>
+                    
+                    <div class="field">
+                        <label>患者漏电流NC(uA)</label>
+                        
+                        <input type="text" name="24_13" 
+                               value=""
+                               placeholder="请输入患者漏电流NC(uA)">
+                        
+                        
+                        <div class="ref">参考值: &lt;100uA</div>
+                        
+                    </div>
+                    
+                    <div class="field">
+                        <label>患者漏电流SFC(uA)</label>
+                        
+                        <input type="text" name="25_13" 
+                               value=""
+                               placeholder="请输入患者漏电流SFC(uA)">
+                        
+                        
+                        <div class="ref">参考值: &lt;500uA</div>
+                        
+                    </div>
+                    
+                    <div class="field">
+                        <label>患者导联漏电流NC(uA)</label>
+                        
+                        <input type="text" name="26_13" 
+                               value=""
+                               placeholder="请输入患者导联漏电流NC(uA)">
+                        
+                        
+                        <div class="ref">参考值: &lt;100uA</div>
+                        
+                    </div>
+                    
+                    <div class="field">
+                        <label>患者导联漏电流SFC(uA)</label>
+                        
+                        <input type="text" name="27_13" 
+                               value=""
+                               placeholder="请输入患者导联漏电流SFC(uA)">
+                        
+                        
+                        <div class="ref">参考值: &lt;500uA</div>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+            
+            <div class="section">
+                <div class="section-title">三. 性能测试</div>
+                <div class="field-group">
+                    
+                    <div class="field">
+                        <label>心率精度-实测值(bpm)</label>
+                        
+                        <input type="text" name="30_10" 
+                               value=""
+                               placeholder="请输入心率精度-实测值(bpm)">
+                        
+                        
+                        <div class="ref">参考值: 标准值90bpm,误差&lt;±5%</div>
+                        
+                    </div>
+                    
+                    <div class="field">
+                        <label>同步运作-延迟时间(ms)</label>
+                        
+                        <input type="text" name="32_15" 
+                               value=""
+                               placeholder="请输入同步运作-延迟时间(ms)">
+                        
+                        
+                        <div class="ref">参考值: &lt;60ms</div>
+                        
+                    </div>
+                    
+                    <div class="field">
+                        <label>能量最大值</label>
+                        
+                        <select name="32_6">
+                            <option value="">-- 请选择 --</option>
+                            
+                            <option value="200J" >200J</option>
+                            
+                            <option value="360J" >360J</option>
+                            
+                            <option value="其他" >其他</option>
+                            
+                        </select>
+                        
+                        
+                    </div>
+                    
+                </div>
+            </div>
+            
+            <div class="section">
+                <div class="section-title">3.3 除颤能量输出精度</div>
+                <div class="field-group">
+                    
+                    <div class="field">
+                        <label>设定值10J-测量值</label>
+                        
+                        <input type="text" name="34_7" 
+                               value=""
+                               placeholder="请输入设定值10J-测量值">
+                        
+                        
+                    </div>
+                    
+                    <div class="field">
+                        <label>设定值30J-测量值</label>
+                        
+                        <input type="text" name="34_8" 
+                               value=""
+                               placeholder="请输入设定值30J-测量值">
+                        
+                        
+                    </div>
+                    
+                    <div class="field">
+                        <label>设定值50J-测量值</label>
+                        
+                        <input type="text" name="34_9" 
+                               value=""
+                               placeholder="请输入设定值50J-测量值">
+                        
+                        
+                    </div>
+                    
+                    <div class="field">
+                        <label>设定值100J-测量值</label>
+                        
+                        <input type="text" name="34_10" 
+                               value=""
+                               placeholder="请输入设定值100J-测量值">
+                        
+                        
+                    </div>
+                    
+                    <div class="field">
+                        <label>设定值150J-测量值</label>
+                        
+                        <input type="text" name="34_11" 
+                               value=""
+                               placeholder="请输入设定值150J-测量值">
+                        
+                        
+                    </div>
+                    
+                    <div class="field">
+                        <label>设定值最大-测量值</label>
+                        
+                        <input type="text" name="34_12" 
+                               value=""
+                               placeholder="请输入设定值最大-测量值">
+                        
+                        
+                    </div>
+                    
+                </div>
+            </div>
+            
+            <div class="section">
+                <div class="section-title">3.4 能量损失率</div>
+                <div class="field-group">
+                    
+                    <div class="field">
+                        <label>初始能量释放值</label>
+                        
+                        <input type="text" name="36_13" 
+                               value=""
+                               placeholder="请输入初始能量释放值">
+                        
+                        
+                    </div>
+                    
+                    <div class="field">
+                        <label>30秒后能量释放值</label>
+                        
+                        <input type="text" name="37_13" 
+                               value=""
+                               placeholder="请输入30秒后能量释放值">
+                        
+                        
+                    </div>
+                    
+                </div>
+            </div>
+            
+            <div class="section">
+                <div class="section-title">四. 单用电池工作时性能测试</div>
+                <div class="field-group">
+                    
+                    <div class="field">
+                        <label>电池能量最大值</label>
+                        
+                        <select name="38_6">
+                            <option value="">-- 请选择 --</option>
+                            
+                            <option value="200J" >200J</option>
+                            
+                            <option value="360J" >360J</option>
+                            
+                            <option value="其他" >其他</option>
+                            
+                        </select>
+                        
+                        
+                    </div>
+                    
+                    <div class="field">
+                        <label>测量1-能量值</label>
+                        
+                        <input type="text" name="40_7" 
+                               value=""
+                               placeholder="请输入测量1-能量值">
+                        
+                        
+                    </div>
+                    
+                    <div class="field">
+                        <label>测量2-能量值</label>
+                        
+                        <input type="text" name="40_9" 
+                               value=""
+                               placeholder="请输入测量2-能量值">
+                        
+                        
+                    </div>
+                    
+                    <div class="field">
+                        <label>测量3-能量值</label>
+                        
+                        <input type="text" name="40_11" 
+                               value=""
+                               placeholder="请输入测量3-能量值">
+                        
+                        
+                    </div>
+                    
+                    <div class="field">
+                        <label>测量4-能量值</label>
+                        
+                        <input type="text" name="40_13" 
+                               value=""
+                               placeholder="请输入测量4-能量值">
+                        
+                        
+                    </div>
+                    
+                    <div class="field">
+                        <label>测量1-充电时间</label>
+                        
+                        <input type="text" name="41_7" 
+                               value=""
+                               placeholder="请输入测量1-充电时间">
+                        
+                        
+                        <div class="ref">参考值: &lt;15s</div>
+                        
+                    </div>
+                    
+                    <div class="field">
+                        <label>测量2-充电时间</label>
+                        
+                        <input type="text" name="41_9" 
+                               value=""
+                               placeholder="请输入测量2-充电时间">
+                        
+                        
+                        <div class="ref">参考值: &lt;15s</div>
+                        
+                    </div>
+                    
+                    <div class="field">
+                        <label>测量3-充电时间</label>
+                        
+                        <input type="text" name="41_11" 
+                               value=""
+                               placeholder="请输入测量3-充电时间">
+                        
+                        
+                        <div class="ref">参考值: &lt;15s</div>
+                        
+                    </div>
+                    
+                    <div class="field">
+                        <label>测量4-充电时间</label>
+                        
+                        <input type="text" name="41_13" 
+                               value=""
+                               placeholder="请输入测量4-充电时间">
+                        
+                        
+                        <div class="ref">参考值: &lt;15s</div>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+            
+            
+            <div class="buttons">
+                <button type="submit" name="submit" value="export" class="btn btn-primary">导出Excel</button>
+                <button type="button" onclick="location.reload()" class="btn btn-secondary">重置</button>
+            </div>
+            
+            <div class="note">
+                提示: 填写完成后点击"导出Excel"按钮下载填写好的记录文件
+            </div>
+        </form>
+    </div>
+</body>
+</html>

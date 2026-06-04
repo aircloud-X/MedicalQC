@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>除颤器质控记录填写系统</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f0f2f5;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            font-size: 24px;
+        }
+        .section {
+            margin-bottom: 25px;
+            padding: 20px;
+            background-color: #fafafa;
+            border-radius: 8px;
+            border: 1px solid #e8e8e8;
+        }
+        .section-title {
+            font-size: 18px;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #3498db;
+        }
+        .field-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .field {
+            flex: 1;
+            min-width: 200px;
+        }
+        .field label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 14px;
+            color: #666;
+        }
+        .field input, .field select {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+        .field input:focus, .field select:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+        .field .ref {
+            font-size: 12px;
+            color: #999;
+            margin-top: 3px;
+        }
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        .btn-primary {
+            background-color: #3498db;
+            color: white;
+        }
+        .btn-primary:hover {
+            background-color: #2980b9;
+        }
+        .btn-secondary {
+            background-color: #95a5a6;
+            color: white;
+        }
+        .btn-secondary:hover {
+            background-color: #7f8c8d;
+        }
+        .note {
+            text-align: center;
+            color: #999;
+            font-size: 12px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>除颤器应用质量检测记录填写</h1>
+        
+        <form method="POST" action="/">
+            {% for section_key, section in form_fields.items() %}
+            <div class="section">
+                <div class="section-title">{{ section.title }}</div>
+                <div class="field-group">
+                    {% for field in section.fields %}
+                    <div class="field">
+                        <label>{{ field.name }}</label>
+                        {% if field.type == 'select' %}
+                        <select name="{{ field.row }}_{{ field.col }}">
+                            <option value="">-- 请选择 --</option>
+                            {% for option in field.options %}
+                            <option value="{{ option }}" {% if current_values[field.row ~ '_' ~ field.col] == option %}selected{% endif %}>{{ option }}</option>
+                            {% endfor %}
+                        </select>
+                        {% else %}
+                        <input type="text" name="{{ field.row }}_{{ field.col }}" 
+                               value="{{ current_values[field.row ~ '_' ~ field.col] }}"
+                               placeholder="请输入{{ field.name }}">
+                        {% endif %}
+                        {% if field.ref %}
+                        <div class="ref">参考值: {{ field.ref }}</div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+            
+            <div class="buttons">
+                <button type="submit" name="submit" value="export" class="btn btn-primary">导出Excel</button>
+                <button type="button" onclick="location.reload()" class="btn btn-secondary">重置</button>
+            </div>
+            
+            <div class="note">
+                提示: 填写完成后点击"导出Excel"按钮下载填写好的记录文件
+            </div>
+        </form>
+    </div>
+</body>
+</html>
