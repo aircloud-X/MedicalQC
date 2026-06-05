@@ -19,7 +19,7 @@ def get_form_fields():
                 {'name': '检测人员', 'row': 4, 'col': 1, 'type': 'text'},
                 {'name': '测试种类', 'row': 5, 'col': 1, 'type': 'select', 
                  'options': ['周期性检测', '维修后检测', '安装验收检测']},
-                {'name': '测试结果', 'row': 7, 'col': 3, 'type': 'select', 
+                {'name': '测试结果（可不选择，导出时自动根据下面填入值判断结果）', 'row': 7, 'col': 3, 'type': 'select', 
                  'options': ['合格', '不合格']},
             ]
         },
@@ -42,6 +42,7 @@ def get_form_fields():
         },
         'poweron': {
             'title': '1.2 开机检查',
+            'layout': 'grid',
             'fields': [
                 {'name': '按键功能', 'row': 16, 'col': 1, 'type': 'select', 
                  'options': ['符合', '不符合', '不适用']},
@@ -55,8 +56,9 @@ def get_form_fields():
         },
         'electrical': {
             'title': '二. 电气安全',
+            'layout': 'grid2',
             'fields': [
-                {'name': '接地电阻(Ω)', 'row': 21, 'col': 13, 'type': 'text', 'ref': '<0.2Ω', 'threshold': 0.2},
+                {'name': '接地电阻(Ω)', 'row': 21, 'col': 13, 'type': 'text', 'ref': '<0.2Ω', 'threshold': 0.2, 'full_width': True},
                 {'name': '机壳漏电流NC(uA)', 'row': 22, 'col': 13, 'type': 'text', 'ref': '<100uA', 'threshold': 100},
                 {'name': '机壳漏电流SFC(uA)', 'row': 23, 'col': 13, 'type': 'text', 'ref': '<500uA', 'threshold': 500},
                 {'name': '患者漏电流NC(uA)', 'row': 24, 'col': 13, 'type': 'text', 'ref': '<100uA', 'threshold': 100},
@@ -87,24 +89,24 @@ def get_form_fields():
         },
         'energy_loss': {
             'title': '3.4 能量损失率',
+            'layout': 'grid1',
             'fields': [
-                {'name': '初始能量释放值', 'row': 36, 'col': 13, 'type': 'text'},
+                {'name': '初始能量释放值（可不填，导出时自动填上面最大值）', 'row': 36, 'col': 13, 'type': 'text'},
                 {'name': '30秒后能量释放值', 'row': 37, 'col': 13, 'type': 'text'},
             ]
         },
         'battery_test': {
             'title': '四. 单用电池工作时性能测试',
+            'layout': 'grid',
             'fields': [
-                {'name': '电池能量最大值', 'row': 38, 'col': 6, 'type': 'select', 
-                 'options': ['200J', '360J', '其他']},
-                {'name': '测量1-能量值', 'row': 40, 'col': 7, 'type': 'text'},
-                {'name': '测量2-能量值', 'row': 40, 'col': 9, 'type': 'text'},
-                {'name': '测量3-能量值', 'row': 40, 'col': 11, 'type': 'text'},
-                {'name': '测量4-能量值', 'row': 40, 'col': 13, 'type': 'text'},
-                {'name': '测量1-充电时间', 'row': 41, 'col': 7, 'type': 'text', 'ref': '<15s'},
-                {'name': '测量2-充电时间', 'row': 41, 'col': 9, 'type': 'text', 'ref': '<15s'},
-                {'name': '测量3-充电时间', 'row': 41, 'col': 11, 'type': 'text', 'ref': '<15s'},
-                {'name': '测量4-充电时间', 'row': 41, 'col': 13, 'type': 'text', 'ref': '<15s'},
+                {'name': '能量值1', 'row': 40, 'col': 7, 'type': 'text'},
+                {'name': '能量值2', 'row': 40, 'col': 9, 'type': 'text'},
+                {'name': '能量值3', 'row': 40, 'col': 11, 'type': 'text'},
+                {'name': '能量值4', 'row': 40, 'col': 13, 'type': 'text'},
+                {'name': '充电时间1', 'row': 41, 'col': 7, 'type': 'text', 'ref': '<15s'},
+                {'name': '充电时间2', 'row': 41, 'col': 9, 'type': 'text', 'ref': '<15s'},
+                {'name': '充电时间3', 'row': 41, 'col': 11, 'type': 'text', 'ref': '<15s'},
+                {'name': '充电时间4', 'row': 41, 'col': 13, 'type': 'text', 'ref': '<15s'},
             ]
         }
     }
@@ -302,9 +304,13 @@ def save_excel_data(form_data):
         except ValueError:
             pass
     
+    # 电池能量最大值来源改为三.性能测试中的能量最大值(32_6)
+    battery_max_val = form_data.get('32_6')
+    # 将能量最大值写入电池测试区域(38,6)
+    if battery_max_val:
+        ws.cell(row=38, column=6, value=str(battery_max_val))
+    
     # 电池工作能量值判定：与所选最大值对比，误差<±15%，全部通过则合格
-    battery_max_key = '38_6'
-    battery_max_val = form_data.get(battery_max_key)
     battery_max_j = None
     if battery_max_val == '200J':
         battery_max_j = 200
@@ -420,11 +426,13 @@ def index():
         # 删除提交按钮的值
         form_data.pop('submit', None)
         output = save_excel_data(form_data)
+        dept_info = form_data.get('2_10', '')
+        filename = f'除颤器质控记录_{dept_info}_已填写.xlsx' if dept_info else '除颤器质控记录_已填写.xlsx'
         return send_file(
             output,
             mimetype='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
             as_attachment=True,
-            download_name='除颤器质控记录_已填写.xlsx'
+            download_name=filename
         )
     
     form_fields = get_form_fields()

@@ -48,6 +48,41 @@
             flex-wrap: wrap;
             gap: 15px;
         }
+        .field-group.grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+        .field-group.grid2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+        .field-group.grid1 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+        .field-group.grid .field,
+        .field-group.grid2 .field,
+        .field-group.grid1 .field {
+            flex: none;
+            min-width: 0;
+        }
+        .field-group.grid .field input,
+        .field-group.grid2 .field input,
+        .field-group.grid1 .field input {
+            padding: 6px 8px;
+            font-size: 13px;
+        }
+        .field-group.grid .field label,
+        .field-group.grid2 .field label,
+        .field-group.grid1 .field label {
+            font-size: 13px;
+        }
+        .field.full-width {
+            grid-column: 1 / -1;
+        }
         .field {
             flex: 1;
             min-width: 200px;
@@ -119,9 +154,9 @@
             {% for section_key, section in form_fields.items() %}
             <div class="section">
                 <div class="section-title">{{ section.title }}</div>
-                <div class="field-group">
+                <div class="field-group{% if section.layout == 'grid' %} grid{% elif section.layout == 'grid2' %} grid2{% elif section.layout == 'grid1' %} grid1{% endif %}">
                     {% for field in section.fields %}
-                    <div class="field">
+                    <div class="field{% if field.full_width %} full-width{% endif %}">
                         <label>{{ field.name }}</label>
                         {% if field.type == 'select' %}
                         <select name="{{ field.row }}_{{ field.col }}">
