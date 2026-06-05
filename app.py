@@ -2,9 +2,39 @@ from flask import Flask, render_template, request, send_file
 import openpyxl
 import io
 import re
+import sqlite3
+import json
+import os
+import sys
+from datetime import datetime
 
 app = Flask(__name__)
-EXCEL_FILE = '除颤器质控2024.6.24陈臻修改.xlsx'
+
+# 适配 PyInstaller --onefile：excel/templates 在 BUNDLE_DIR，db 在 BASE_DIR
+if getattr(sys, 'frozen', False):
+    BUNDLE_DIR = sys._MEIPASS
+    BASE_DIR = os.path.dirname(sys.executable)
+else:
+    BUNDLE_DIR = os.path.dirname(os.path.abspath(__file__))
+    BASE_DIR = BUNDLE_DIR
+
+EXCEL_FILE = os.path.join(BUNDLE_DIR, '除颤器质控2024.6.24陈臻修改.xlsx')
+DB_FILE = os.path.join(BASE_DIR, 'records.db')
+
+
+def init_db():
+    """初始化SQLite数据库"""
+    conn = sqlite3.connect(DB_FILE)
+    c = conn.cursor()
+    c.execute('''CREATE TABLE IF NOT EXISTS records (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        created_at TEXT NOT NULL,
+        dept_code TEXT DEFAULT '',
+        test_result TEXT DEFAULT '',
+        form_data TEXT NOT NULL
+    )''')
+    conn.commit()
+    conn.close()
 
 def get_form_fields():
     """定义表单字段配置"""
@@ -123,6 +153,36 @@ def load_current_values():
     for row in [9, 10, 11, 12, 13, 14, 16, 17, 18, 19]:
         values[f'{row}_1'] = '符合'
     return values
+
+
+def save_to_db(form_data, test_result=''):
+    """将表单数据保存到SQLite数据库"""
+    conn = sqlite3.connect(DB_FILE)
+    c = conn.cursor()
+    
+    # 构建字段名映射
+    field_name_map = {}
+    for section in get_form_fields().values():
+        for field in section['fields']:
+            key = f"{field['row']}_{field['col']}"
+            field_name_map[key] = field['name']
+    
+    # 构建可读的记录
+    record = {}
+    for key, value in form_data.items():
+        if key == 'submit':
+            continue
+        name = field_name_map.get(key, key)
+        record[name] = value
+    
+    dept_code = form_data.get('2_10', '')
+    
+    c.execute(
+        'INSERT INTO records (created_at, dept_code, test_result, form_data) VALUES (?, ?, ?, ?)',
+        (datetime.now().strftime('%Y-%m-%d %H:%M:%S'), dept_code, test_result, json.dumps(record, ensure_ascii=False))
+    )
+    conn.commit()
+    conn.close()
 
 def save_excel_data(form_data):
     """保存数据到Excel"""
@@ -399,6 +459,7 @@ def save_excel_data(form_data):
                     pass
     
     # 写入测试结果到 (7,3) — 仅在有检测数据时才写入
+    result_text = ''
     if has_any_result:
         result_text = '不合格' if overall_fail else '合格'
         original_7_3 = str(ws.cell(row=7, column=3).value)
@@ -417,7 +478,7 @@ def save_excel_data(form_data):
     output = io.BytesIO()
     wb.save(output)
     output.seek(0)
-    return output
+    return output, result_text
 
 @app.route('/', methods=['GET', 'POST'])
 def index():
@@ -425,7 +486,8 @@ def index():
         form_data = request.form.to_dict()
         # 删除提交按钮的值
         form_data.pop('submit', None)
-        output = save_excel_data(form_data)
+        output, test_result = save_excel_data(form_data)
+        save_to_db(form_data, test_result)
         dept_info = form_data.get('2_10', '')
         filename = f'除颤器质控记录_{dept_info}_已填写.xlsx' if dept_info else '除颤器质控记录_已填写.xlsx'
         return send_file(
@@ -441,4 +503,5 @@ def index():
     return render_template('index.html', form_fields=form_fields, current_values=current_values)
 
 if __name__ == '__main__':
+    init_db()
     app.run(host='127.0.0.1', port=8080, debug=False, threaded=True, use_reloader=False)
